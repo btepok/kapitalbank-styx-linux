@@ -1,0 +1,13 @@
+#!/bin/bash
+# Kapitalbank StyxClient (StyxTokenManager) under Wine; started on demand by styx-proxy.socket
+# the helper DLLs log through OutputDebugString, so +debugstr puts their trace into the journal
+export WINEPREFIX="$HOME/.local/share/wineprefixes/styx"
+export WINEDEBUG="${STYX_WINEDEBUG:--all,+debugstr,err+bcrypt,err+ncrypt,err+module}"
+cd "$WINEPREFIX/drive_c/Program Files (x86)/StyxClient" || exit 1
+# boot the prefix first: styxext.dll skips the FIRST entry of the process list (on Windows that is
+# "[System Process]"); if StyxTokenManager.exe is the first Wine process its licence check fails (80040112)
+# key files of the Styx KSP are re-created from the token on every start; never keep them around
+# (a stale longer file also breaks NCryptOpenKey: the KSP rewrites without truncating under Wine)
+rm -f "$WINEPREFIX/drive_c/users/$USER/AppData/Roaming/Microsoft/Crypto/StyxKSP/"* 2>/dev/null
+wine cmd /c exit >/dev/null 2>&1
+exec wine ./StyxTokenManager.exe

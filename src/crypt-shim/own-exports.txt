@@ -1,0 +1,14 @@
+CryptDecodeObjectEx
+CryptEncodeObjectEx
+CryptMsgClose
+CryptMsgControl
+CryptMsgCountersign
+CryptMsgDuplicate
+CryptMsgGetAndVerifySigner
+CryptMsgGetParam
+CryptMsgOpenToDecode
+CryptMsgOpenToEncode
+CryptMsgUpdate
+PFXExportCertStore
+PFXExportCertStoreEx
+PFXImportCertStore

@@ -1,0 +1,17 @@
+LIBRARY ncrypx.dll
+EXPORTS
+NCryptOpenStorageProvider
+NCryptOpenKey
+NCryptSignHash
+NCryptVerifySignature
+NCryptGetProperty
+NCryptSetProperty
+NCryptIsKeyHandle
+NCryptFreeObject
+NCryptDeleteKey
+NCryptImportKey
+NCryptExportKey
+NCryptSecretAgreement
+NCryptDeriveKey
+NCryptFreeBuffer
+NCryptFinalizeKey

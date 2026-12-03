@@ -1,0 +1,10 @@
+[Unit]
+Description=Socket for Kapitalbank StyxClient (localhost:6210)
+
+[Socket]
+ListenStream=127.0.0.1:6210
+ListenStream=[::1]:6210
+BindIPv6Only=ipv6-only
+
+[Install]
+WantedBy=sockets.target

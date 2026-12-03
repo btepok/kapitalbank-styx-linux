@@ -1,0 +1,16 @@
+LIBRARY WinSCshm.dll
+EXPORTS
+SCardGetStatusChangeW=X_SCardGetStatusChangeW
+SCardTransmit=winscard.SCardTransmit
+SCardBeginTransaction=winscard.SCardBeginTransaction
+SCardDisconnect=winscard.SCardDisconnect
+SCardReleaseContext=winscard.SCardReleaseContext
+SCardIsValidContext=winscard.SCardIsValidContext
+SCardConnectW=winscard.SCardConnectW
+SCardReconnect=winscard.SCardReconnect
+g_rgSCardT1Pci=winscard.g_rgSCardT1Pci DATA
+g_rgSCardT0Pci=winscard.g_rgSCardT0Pci DATA
+SCardEndTransaction=winscard.SCardEndTransaction
+SCardListReadersA=winscard.SCardListReadersA
+SCardStatusW=winscard.SCardStatusW
+SCardEstablishContext=winscard.SCardEstablishContext

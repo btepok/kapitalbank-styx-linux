@@ -1,0 +1,10 @@
+[Unit]
+Description=Kapitalbank StyxClient token manager (Wine), on demand
+StopWhenUnneeded=yes
+
+[Service]
+ExecStart=%h/.local/bin/styx-run
+ExecStopPost=/usr/bin/env WINEPREFIX=%h/.local/share/wineprefixes/styx /usr/bin/wineserver -k
+ExecStopPost=/bin/sh -c 'rm -f "%h/.local/share/wineprefixes/styx/drive_c/users/%u/AppData/Roaming/Microsoft/Crypto/StyxKSP/"*'
+KillMode=mixed
+TimeoutStopSec=10

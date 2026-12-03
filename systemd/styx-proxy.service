@@ -1,0 +1,10 @@
+[Unit]
+Description=Proxy localhost:6210 -> StyxClient :6211, starts Styx on first request
+Requires=styx.service styx-proxy.socket
+After=styx.service
+
+[Service]
+# wait until Styx is up (it asks for the token PIN first)
+ExecStartPre=/bin/bash -c 'for i in $(seq 1 600); do (exec 3<>/dev/tcp/127.0.0.1/6211) 2>/dev/null && exit 0; sleep 0.5; done; exit 1'
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd --exit-idle-time=10min 127.0.0.1:6211
+TimeoutStartSec=310

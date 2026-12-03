@@ -1,0 +1,7 @@
+build/
+bin/Release/
+patch/cecil-patch/bin/
+patch/cecil-patch/obj/
+*.dll
+*.exe
+*.zip
